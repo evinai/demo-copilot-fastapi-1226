@@ -46,9 +46,14 @@ A pizza ordering app: a **FastAPI** backend with a MySQL database and a lightwei
 │   │   └── model.py       # Pydantic models
 │   ├── docs/openapi.yaml  # API contract
 │   ├── run.sh             # Loads .env and starts the server
+│   ├── README.md          # Backend-specific setup notes
 │   └── .env.example
 ├── ui/src/website/        # Web UI (served by FastAPI at /)
-└── requirements.txt
+├── src/demo_copilot_fastapi_1226/  # Placeholder package (greeting only, not the API)
+├── requirements.txt       # Runtime dependencies
+├── pyproject.toml         # Project metadata (uv) and dependencies
+├── .python-version        # Python 3.12
+└── uv.lock
 ```
 
 ## 🚀 Getting started
@@ -87,6 +92,7 @@ Tables are created and seeded with a sample menu and orders on first start.
 ./py/run.sh
 ```
 
+(`run.sh` listens on port 3000 unless the `PORT` environment variable is set.)
 or, from `py/`:
 
 ```bash
@@ -100,7 +106,7 @@ Open:
 
 ## 🔌 API overview
 
-All responses use the envelope `{ "success": true, "data": ..., "message": "..." }`; errors return `{ "success": false, "error": ..., "message": ... }`.
+All responses use the envelope `{ "success": true, "data": ..., "message": "..." }` (except `POST /api/login`, which returns `{ "success": true, "token": ... }`, and `GET /api/admin`, which has no `data`); errors return `{ "success": false, "error": ..., "message": ... }`.
 
 | Method | Endpoint             | Auth                                   | Description                |
 | ------ | -------------------- | -------------------------------------- | -------------------------- |

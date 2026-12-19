@@ -177,7 +177,7 @@ def delete_order(order_id: str, request: Request):
 def login(payload: LoginRequest):
     match = next((u for u in USERS if u["username"] == payload.username and u["password"] == payload.password), None)
     if match is None:
-        raise HTTPException(401, {"success": False, "error": "Invalid credentials"})
+        raise HTTPException(401, {"success": False, "error": "Invalid credentials", "message": "Invalid username or password"})
     return {"success": True, "token": HARDCODED_TOKEN}
 
 

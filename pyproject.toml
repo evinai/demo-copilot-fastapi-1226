@@ -1,13 +1,22 @@
 [project]
 name = "demo-copilot-fastapi-1226"
 version = "0.1.0"
-description = "Add your description here"
+description = "Togays Awesome Pizza: FastAPI backend (MySQL) with a vanilla-JS web UI"
 readme = "README.md"
 authors = [
     { name = "evinai", email = "togay.tunca@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2.0",
+    "pymysql",
+    "cryptography",
+]
+
+[dependency-groups]
+dev = [
     "pytest>=9.2.0",
 ]
 

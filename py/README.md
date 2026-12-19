@@ -4,7 +4,7 @@ FastAPI replica of the `jsts` API.
 
 ## Setup
 
-Create a virtual environment:
+Create a virtual environment (from the repository root, or inside `py/`; `run.sh` finds either):
 
 ```
 python -m venv .venv
@@ -22,10 +22,10 @@ Linux/macOS:
 source .venv/bin/activate
 ```
 
-Install the dependencies:
+Install the dependencies (`requirements.txt` is in the repository root):
 
 ```
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 ```
 
 ## Database
@@ -43,7 +43,7 @@ Configure the connection with the `DATABASE_URL` environment variable
 export DATABASE_URL='mysql+pymysql://<user>:<password>@localhost:3306/awesome_pizza?charset=utf8mb4'
 ```
 
-To avoid exporting it every time, copy `.env.example` to `.env` (git-ignored), fill in your credentials, and start the app with `./run.sh`.
+To avoid exporting it every time, copy `.env.example` to `.env` (git-ignored), fill in your credentials, and start the app with `./run.sh` (port 3000 by default; override with `PORT`).
 
 Tables are created on startup and seeded with the sample menu and orders when empty.
 

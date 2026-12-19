@@ -19,9 +19,3 @@ class Order(BaseModel):
     sender: str
     status: Literal['RECEIVED', 'DELIVERING', 'DELIVERED', 'CANCELED']
     contents: list[OrderItem]
-
-
-class TogayInventory(BaseModel):
-    pass
-
-
