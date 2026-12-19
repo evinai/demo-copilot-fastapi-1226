@@ -317,7 +317,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ApiResponse'
         '401':
-          description: Unauthorized - token required or invalid format
+          description: Unauthorized - token missing, not issued by the server, or invalid format
           content:
             application/json:
               schema:

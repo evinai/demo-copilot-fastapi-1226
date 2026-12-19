@@ -202,6 +202,10 @@ def admin(request: Request):
     if not token:
         raise HTTPException(401, {"success": False, "error": "Unauthorized", "message": "Token required"})
 
+    # Only tokens issued by /api/login are trusted; the role claim alone is forgeable
+    if token != HARDCODED_TOKEN:
+        raise HTTPException(401, {"success": False, "error": "Unauthorized", "message": "Invalid token"})
+
     try:
         payload = json.loads(base64.b64decode(token).decode("utf-8"))
     except Exception:
